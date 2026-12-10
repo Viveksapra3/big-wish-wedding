@@ -23,39 +23,26 @@ npm run build      # Production build
 npm run preview    # Preview production build
 ```
 
-## Replacing Assets & Configuration
+## Media uploads
 
-All images, videos and contact info live in one file:
+Upload original images and videos under `public/`; these folders are tracked and ready for your files:
 
-**`src/config/assets.ts`**
-
-### Replace hero and section images
-```ts
-export const images = {
-  hero: {
-    main: 'YOUR_HERO_IMAGE_URL',  // ← replace with actual photo
-    alt: 'Description',
-  },
-  story: {
-    portrait: 'YOUR_STORY_IMAGE_URL',
-    alt: 'Description',
-  },
-  services: {
-    weddings: 'URL',
-    photography: 'URL',
-    // ... etc
-  },
-  // gallery array — add/remove as needed
-};
+```text
+public/
+├── images/
+│   ├── carousel/       # Carousel slide posters and still images
+│   ├── experiences/    # Experience/service page hero and gallery images
+│   └── gallery/        # Royal Gallery photos
+└── videos/
+    ├── carousel/       # Wedding film carousel clips
+    └── experiences/    # Service-page films, if needed
 ```
 
-### Add your showreel video
-```ts
-export const video = {
-  src: 'https://cdn.yourdomain.com/showreel.mp4',  // ← set your video URL
-  poster: 'POSTER_IMAGE_URL',
-};
-```
+For example, place a file at `public/images/carousel/royal-wedding.webp` and use `/images/carousel/royal-wedding.webp` in the site configuration. Files inside `public/` are served from the URL root; do not include `public` in the URL.
+
+Update `src/config/assets.ts` to add or replace carousel slides (`videoCarouselSlides`), carousel posters and Royal Gallery photos (`images.gallery`). For service/experience pages, update the matching `heroImage` and `gallery` entries in `src/config/servicesData.ts`. Use descriptive alt text, web-ready `.webp`/`.jpg` images, and compressed `.mp4`/`.webm` video; set each video slide's `poster` as well as `videoSrc`.
+
+Keep the existing data shape when adding entries, and use root-relative paths such as `/videos/carousel/sangeet-film.mp4`. The home carousel automatically advances every 5.5 seconds; change its `autoplayIntervalMs` prop in `src/pages/Home.tsx` to adjust the timing.
 
 ### Update contact info
 ```ts

@@ -77,6 +77,11 @@ export default function Footer({ onReplayGate }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog" className="hover-line text-sm font-light" style={{ color: '#F8F1E5' }}>
+                  Wedding Journal
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover-line text-sm font-light" style={{ color: '#F8F1E5' }}>
                   Contact Us
                 </Link>
