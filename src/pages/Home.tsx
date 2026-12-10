@@ -7,8 +7,13 @@ import StoryChapters from '../components/StoryChapters';
 import ServiceShowcase from '../components/ServiceShowcase';
 import TransitionSection from '../components/TransitionSection';
 import FinalCTA from '../components/FinalCTA';
+import Footer from '../components/Footer';
 
-export default function Home() {
+interface HomeProps {
+  onReplayGate: () => void;
+}
+
+export default function Home({ onReplayGate }: HomeProps) {
   const [introComplete, setIntroComplete] = useState(false);
 
   useEffect(() => {
@@ -35,6 +40,7 @@ export default function Home() {
           <ServiceShowcase />
           <TransitionSection />
           <FinalCTA />
+          <Footer onReplayGate={onReplayGate} />
         </>
       )}
     </>

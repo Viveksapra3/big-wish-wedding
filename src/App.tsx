@@ -5,6 +5,7 @@ import PageTransition from './components/PageTransition';
 import Home from './pages/Home';
 import Story from './pages/Story';
 import GalleryPage from './pages/GalleryPage';
+import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import {
   Weddings,
@@ -37,12 +38,12 @@ function AppShell() {
       <div className="grain-overlay" aria-hidden="true" />
 
       <div className="min-h-screen flex flex-col">
-        {/* On Home (/), Navbar appears after the full-screen VideoCarousel */}
+        {/* Home renders its navigation and footer after the intro; other pages use the site shell. */}
         {!isHome && <Navbar />}
         <main className="flex-1">
           <PageTransition>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<Home onReplayGate={handleReplayGate} />} />
               <Route path="/story" element={<Story />} />
               <Route path="/weddings" element={<Weddings />} />
               <Route path="/wedding-photography" element={<WeddingPhotography />} />
@@ -54,12 +55,13 @@ function AppShell() {
               <Route path="/celebrations" element={<Celebrations />} />
               <Route path="/albums-and-frames" element={<AlbumsFrames />} />
               <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/blog" element={<BlogPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </PageTransition>
         </main>
-        <Footer onReplayGate={handleReplayGate} />
+        {!isHome && <Footer onReplayGate={handleReplayGate} />}
       </div>
     </>
   );

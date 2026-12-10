@@ -10,7 +10,7 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
   const [active, setActive] = useState(0);
   const [muted, setMuted] = useState(true);
   const [isPaused, setIsPaused] = useState(false);
-  const [tabHidden, setTabHidden] = useState(false);
+  const [tabHidden, setTabHidden] = useState(() => document.hidden);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const touchStartX = useRef<number | null>(null);
   const resumeTimerRef = useRef<number | null>(null);
@@ -43,11 +43,11 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
 
   useEffect(() => {
     if (isPaused || tabHidden) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActive((prev) => (prev + 1) % total);
     }, autoplayIntervalMs);
 
-    return () => window.clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, [isPaused, tabHidden, total, autoplayIntervalMs, active]);
 
   useEffect(() => {
@@ -93,14 +93,12 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
       className="relative w-full h-[100svh] min-h-[580px] overflow-hidden"
       style={{ background: '#30201B' }}
       aria-label="Full-Screen Cinematic Wedding Film Carousel"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
       {/* Full-Screen Slides */}
       <div
-        className="flex h-full w-full transition-transform duration-700 ease-out"
+        className="flex h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
         style={{ transform: `translateX(-${active * 100}%)` }}
       >
         {videoCarouselSlides.map((slide, idx) => (

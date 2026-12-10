@@ -231,6 +231,19 @@ export default function Navbar({ animateEntrance = false }: NavbarProps) {
 
             <li>
               <NavLink
+                to="/blog"
+                className="hover-line text-xs tracking-[0.16em] uppercase font-normal transition-colors"
+                style={({ isActive }) => ({
+                  color: isActive ? '#6B1835' : '#30201B',
+                  fontFamily: 'var(--font-body)',
+                })}
+              >
+                Journal
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
                 to="/contact"
                 className="hover-line text-xs tracking-[0.16em] uppercase font-normal transition-colors"
                 style={({ isActive }) => ({
@@ -340,6 +353,9 @@ export default function Navbar({ animateEntrance = false }: NavbarProps) {
 
             <Link to="/gallery" className="font-royal text-3xl font-normal py-1" style={{ color: '#F8F1E5' }}>
               Gallery
+            </Link>
+            <Link to="/blog" className="font-royal text-3xl font-normal py-1" style={{ color: '#F8F1E5' }}>
+              Journal
             </Link>
             <Link to="/contact" className="font-royal text-3xl font-normal py-1" style={{ color: '#F8F1E5' }}>
               Contact
