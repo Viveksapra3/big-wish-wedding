@@ -28,9 +28,14 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.gate-invite-item',
+        '.gate-invite-item:not(.gate-invite-cta)',
         { y: 16, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.12 }
+      );
+      gsap.fromTo(
+        '.gate-invite-cta',
+        { y: 8, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', delay: 0.12 }
       );
     }, rootRef);
 
@@ -123,26 +128,6 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
     }
   };
 
-  const handleSkip = () => {
-    if (heroState === 'hero-complete') return;
-    tlRef.current?.kill();
-
-    if (inviteRef.current) {
-      inviteRef.current.style.opacity = '0';
-      inviteRef.current.style.pointerEvents = 'none';
-    }
-
-    const vid = videoRef.current;
-    if (vid) {
-      if (Number.isFinite(vid.duration) && vid.duration > 0) {
-        vid.currentTime = Math.max(0, vid.duration - 0.05);
-      }
-      vid.pause();
-    }
-
-    revealLogoOnFinalFrame();
-  };
-
   return (
     <section
       ref={rootRef}
@@ -227,7 +212,7 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
         <button
           onClick={handleEnter}
           disabled={heroState !== 'gate-closed'}
-          className="gate-invite-item inline-flex items-center justify-center px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.24em] uppercase font-medium transition-all duration-400 cursor-pointer border backdrop-blur-md"
+          className="gate-invite-cta inline-flex items-center justify-center px-8 sm:px-10 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.24em] uppercase font-medium transition-all duration-400 cursor-pointer border backdrop-blur-md"
           style={{
             background: 'rgba(48, 32, 27, 0.58)',
             borderColor: '#C6A15B',
@@ -297,21 +282,6 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
         </div>
       </div>
 
-      {/* Skip Intro (hidden once hero-complete) */}
-      {heroState !== 'hero-complete' && (
-        <button
-          onClick={handleSkip}
-          className="absolute top-4 right-4 sm:top-6 sm:right-8 z-40 px-4 py-2 text-xs tracking-[0.22em] uppercase border transition-colors cursor-pointer backdrop-blur-sm"
-          style={{
-            color: '#F8F1E5',
-            borderColor: 'rgba(198,161,91,0.75)',
-            background: 'rgba(48,32,27,0.62)',
-            fontFamily: 'var(--font-body)',
-          }}
-        >
-          SKIP INTRO
-        </button>
-      )}
     </section>
   );
 }

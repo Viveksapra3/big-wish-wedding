@@ -25,9 +25,14 @@ export default function RoyalGateIntro({ onEnter }: RoyalGateIntroProps) {
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.gate-invite-item',
+        '.gate-invite-item:not(.gate-invite-cta)',
         { y: 18, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out', delay: 0.15 }
+      );
+      gsap.fromTo(
+        '.gate-invite-cta',
+        { y: 8, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', delay: 0.15 }
       );
     }, rootRef);
 
@@ -105,23 +110,6 @@ export default function RoyalGateIntro({ onEnter }: RoyalGateIntroProps) {
     } else {
       handleVideoEnded();
     }
-  };
-
-  const handleSkip = () => {
-    if (opening) {
-      tlRef.current?.kill();
-    }
-    setOpening(true);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-    document.body.style.overflow = '';
-    gsap.to(rootRef.current, {
-      opacity: 0,
-      duration: 0.35,
-      ease: 'power2.out',
-      onComplete: onEnter,
-    });
   };
 
   return (
@@ -229,7 +217,7 @@ export default function RoyalGateIntro({ onEnter }: RoyalGateIntroProps) {
           <button
             onClick={handleEnter}
             disabled={opening}
-            className="gate-invite-item inline-flex items-center justify-center px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold transition-all duration-300 cursor-pointer border"
+            className="gate-invite-cta inline-flex items-center justify-center px-7 sm:px-9 py-3.5 sm:py-4 text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold transition-all duration-300 cursor-pointer border"
             style={{
               background: '#E8D5B5',
               borderColor: '#C6A15B',
@@ -245,19 +233,6 @@ export default function RoyalGateIntro({ onEnter }: RoyalGateIntroProps) {
         </div>
       </div>
 
-      {/* Skip Intro Button */}
-      <button
-        onClick={handleSkip}
-        className="absolute top-4 right-4 sm:top-6 sm:right-8 z-50 px-4 py-2 text-xs tracking-[0.22em] uppercase border transition-colors cursor-pointer"
-        style={{
-          color: '#F8F1E5',
-          borderColor: 'rgba(198,161,91,0.75)',
-          background: 'rgba(48,32,27,0.72)',
-          fontFamily: 'var(--font-body)',
-        }}
-      >
-        SKIP INTRO
-      </button>
     </div>
   );
 }
