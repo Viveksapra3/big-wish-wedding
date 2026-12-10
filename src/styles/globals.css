@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ─── Royal Indian Heritage × Contemporary Luxury Palette ───────────── */
+@theme {
+  --color-royal-burgundy: #6B1835;
+  --color-deep-wine:      #451327;
+  --color-antique-gold:   #C6A15B;
+  --color-champagne:      #E8D5B5;
+  --color-warm-ivory:     #F8F1E5;
+  --color-sandstone:      #DCC8AC;
+  --color-muted-rose:     #B98987;
+  --color-royal-cream:    #F0E5D5;
+  --color-deep-brown:     #30201B;
+
+  --font-royal:   "Cormorant Garamond", Georgia, serif;
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-body:    "DM Sans", system-ui, sans-serif;
+  --font-accent:  "Cormorant Garamond", Georgia, serif;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #F8F1E5;
+  color: #30201B;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  width: 100%;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ─── Typography helpers ─────────────────────────────────────────────── */
+.font-royal   { font-family: var(--font-royal); }
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-accent  { font-family: var(--font-accent); }
+
+/* ─── Shared container ───────────────────────────────────────────────── */
+.container-site {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4.5vw, 3.5rem);
+  padding-right: clamp(1.25rem, 4.5vw, 3.5rem);
+}
+
+/* ─── Section label ──────────────────────────────────────────────────── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+.section-label-line {
+  display: block;
+  height: 1px;
+  width: 2.25rem;
+  background: #C6A15B;
+  flex-shrink: 0;
+}
+.section-label-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 0.8vw, 0.78rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #6B1835;
+}
+.section-label-text--light {
+  color: #E8D5B5;
+}
+
+/* ─── Section heading ────────────────────────────────────────────────── */
+.section-heading {
+  font-family: var(--font-royal);
+  font-weight: 400;
+  line-height: 1.08;
+  font-size: clamp(2.15rem, 4.5vw, 3.85rem);
+  color: #451327;
+}
+.section-heading--light {
+  color: #F8F1E5;
+}
+
+/* ─── Royal Jharokha / Arch Frames ───────────────────────────────────── */
+.jharokha-arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+.royal-frame {
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  box-shadow: 0 24px 60px -20px rgba(48, 32, 27, 0.16);
+}
+
+/* ─── 3D Royal Gate Perspective ──────────────────────────────────────── */
+.gate-perspective {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+.gate-door-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.gate-door-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* ─── Subtle Illuminated Dust Particles ───────────────────────────────── */
+@keyframes floatDust {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px);
+    opacity: 0.65;
+  }
+}
+.dust-mote {
+  animation: floatDust var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ─── Custom cursor (desktop only) ──────────────────────────────────── */
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #C6A15B;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+.cursor-ring {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(198, 161, 91, 0.55);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─── Film grain ─────────────────────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ─── Scroll indicator ───────────────────────────────────────────────── */
+.scroll-line {
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  45%  { transform: scaleY(1); transform-origin: top; }
+  55%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ─── Hover underline ────────────────────────────────────────────────── */
+.hover-line { position: relative; }
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.hover-line:hover::after { width: 100%; }
+
+/* ─── Lenis ──────────────────────────────────────────────────────────── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ─── Lightbox ───────────────────────────────────────────────────────── */
+.lightbox-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ─── Gallery grid (CSS columns masonry) ───────────────────────────── */
+.gallery-grid {
+  columns: 3;
+  column-gap: 1rem;
+}
+@media (max-width: 1023px) { .gallery-grid { columns: 2; column-gap: 0.875rem; } }
+@media (max-width: 539px)  { .gallery-grid { columns: 1; } }
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+@media (max-width: 1023px) {
+  .gallery-item { margin-bottom: 0.875rem; }
+}
+
+/* ─── Gallery category filter ────────────────────────────────────────── */
+.filter-scroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  max-width: 100%;
+}
+.filter-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) {
+  .filter-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.filter-btn {
+  flex-shrink: 0;
+  padding: 0.55rem 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  border: 1px solid #DCC8AC;
+  color: #6B1835;
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  background: #6B1835;
+  color: #F8F1E5;
+  border-color: #6B1835;
+}
+
+/* ─── Carousel Autoplay Progress ───────────────────────────────────── */
+@keyframes carouselProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
