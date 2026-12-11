@@ -8,13 +8,15 @@ import ServiceShowcase from '../components/ServiceShowcase';
 import TransitionSection from '../components/TransitionSection';
 import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
+import { homeIntroPlayedKey } from '../config/assets';
 
 interface HomeProps {
   onReplayGate: () => void;
 }
 
 export default function Home({ onReplayGate }: HomeProps) {
-  const [introComplete, setIntroComplete] = useState(false);
+  const [shouldPlayIntro] = useState(() => sessionStorage.getItem(homeIntroPlayedKey) !== 'true');
+  const [introComplete, setIntroComplete] = useState(!shouldPlayIntro);
 
   useEffect(() => {
     if (introComplete) {
@@ -22,10 +24,15 @@ export default function Home({ onReplayGate }: HomeProps) {
     }
   }, [introComplete]);
 
+  const handleHeroComplete = () => {
+    sessionStorage.setItem(homeIntroPlayedKey, 'true');
+    setIntroComplete(true);
+  };
+
   return (
     <>
       {/* SECTION 01: Persistent Royal Entrance + Couple Video + Logo Reveal */}
-      <RoyalHero onHeroComplete={() => setIntroComplete(true)} />
+      {shouldPlayIntro && <RoyalHero onHeroComplete={handleHeroComplete} />}
 
       {/* Other sections become accessible only after video ends & logo appears */}
       {introComplete && (

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { MessageCircle, Phone, ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ServicePageData, servicesData } from '../config/servicesData';
 import { contact } from '../config/assets';
+import WeddingImagePlaceholder from './WeddingImagePlaceholder';
 
 interface ServicePageTemplateProps {
   service: ServicePageData;
@@ -48,22 +49,34 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
         className="relative min-h-[500px] h-[72svh] max-h-[740px] flex items-end pt-12 pb-14 sm:pb-16 overflow-hidden"
         style={{ background: '#451327' }}
       >
-        <img
-          src={service.heroImage}
-          alt={service.heroAlt}
-          className="absolute inset-0 w-full h-full object-cover object-center"
-          loading="eager"
-          fetchPriority="high"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              service.layoutVariant === 'cinema-wide'
-                ? 'linear-gradient(to top, rgba(48,32,27,0.92) 0%, rgba(69,19,39,0.55) 50%, rgba(48,32,27,0.35) 100%)'
-                : 'linear-gradient(to top, rgba(69,19,39,0.9) 0%, rgba(107,24,53,0.45) 55%, rgba(48,32,27,0.28) 100%)',
-          }}
-        />
+        {service.heroImage ? (
+          <>
+            <img
+              src={service.heroImage}
+              alt={service.heroAlt}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+              style={{ objectPosition: 'center 7%' }}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  service.layoutVariant === 'cinema-wide'
+                    ? 'linear-gradient(to top, rgba(48,32,27,0.92) 0%, rgba(69,19,39,0.55) 50%, rgba(48,32,27,0.35) 100%)'
+                    : 'linear-gradient(to top, rgba(69,19,39,0.9) 0%, rgba(107,24,53,0.45) 55%, rgba(48,32,27,0.28) 100%)',
+              }}
+            />
+          </>
+        ) : (
+          <WeddingImagePlaceholder
+            label={`${service.shortTitle} page hero`}
+            className="absolute inset-0"
+            placement="top-right"
+          />
+        )}
 
         <div className="relative z-10 container-site">
           <div className="max-w-3xl">
@@ -101,7 +114,19 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
               <div className="lg:col-span-6">
                 <div className="p-3 sm:p-4 border jharokha-arch" style={{ borderColor: '#C6A15B', background: '#F0E5D5' }}>
                   <div className="overflow-hidden jharokha-arch" style={{ aspectRatio: '4/5' }}>
-                    <img src={service.gallery[0].src} alt={service.gallery[0].alt} className="w-full h-full object-cover" />
+                    {service.craftImage ? (
+                      <img
+                        src={service.craftImage}
+                        alt={service.craftAlt}
+                        className="w-full h-full object-cover"
+                        decoding="async"
+                      />
+                    ) : (
+                      <WeddingImagePlaceholder
+                        label={service.craftAlt}
+                        className="w-full h-full"
+                      />
+                    )}
                   </div>
                 </div>
               </div>
@@ -188,47 +213,49 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
         </div>
       </section>
 
-      {/* 3. Curated Gallery */}
-      <section className="py-14 sm:py-18 md:py-22" style={{ background: '#F0E5D5' }}>
-        <div className="container-site">
-          <div className="flex items-end justify-between gap-4 mb-10">
-            <div>
-              <div className="section-label">
-                <span className="section-label-line" />
-                <span className="section-label-text">Curated Frames</span>
+      {service.gallery.length > 0 && (
+        <section className="py-14 sm:py-18 md:py-22" style={{ background: '#F0E5D5' }}>
+          <div className="container-site">
+            <div className="flex items-end justify-between gap-4 mb-10">
+              <div>
+                <div className="section-label">
+                  <span className="section-label-line" />
+                  <span className="section-label-text">Curated Frames</span>
+                </div>
+                <h2 className="section-heading">Inside {service.shortTitle}</h2>
               </div>
-              <h2 className="section-heading">Inside {service.shortTitle}</h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {service.gallery.map((item, idx) => (
+                <button
+                  key={item.src + idx}
+                  onClick={() => setLightboxIdx(idx)}
+                  className="group relative overflow-hidden border text-left cursor-pointer"
+                  style={{ aspectRatio: idx % 2 === 0 ? '4/5' : '3/4', borderColor: '#DCC8AC' }}
+                  aria-label={`View ${item.alt}`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4"
+                    style={{ background: 'linear-gradient(to top, rgba(48,32,27,0.82), transparent 60%)' }}
+                  >
+                    <span className="text-xs font-light" style={{ color: '#F8F1E5' }}>
+                      {item.alt}
+                    </span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {service.gallery.map((item, idx) => (
-              <button
-                key={item.src + idx}
-                onClick={() => setLightboxIdx(idx)}
-                className="group relative overflow-hidden border text-left cursor-pointer"
-                style={{ aspectRatio: idx % 2 === 0 ? '4/5' : '3/4', borderColor: '#DCC8AC' }}
-                aria-label={`View ${item.alt}`}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4"
-                  style={{ background: 'linear-gradient(to top, rgba(48,32,27,0.82), transparent 60%)' }}
-                >
-                  <span className="text-xs font-light" style={{ color: '#F8F1E5' }}>
-                    {item.alt}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* 4. Closing Statement & WhatsApp Enquiry CTA */}
       <section className="py-16 sm:py-20 md:py-24" style={{ background: '#6B1835' }}>

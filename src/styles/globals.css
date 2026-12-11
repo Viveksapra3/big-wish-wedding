@@ -265,12 +265,6 @@ html.lenis, html.lenis body { height: auto; }
   border-color: #6B1835;
 }
 
-/* ─── Carousel Autoplay Progress ───────────────────────────────────── */
-@keyframes carouselProgress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
 /* ─── Reduced motion ─────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

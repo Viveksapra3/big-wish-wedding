@@ -58,7 +58,7 @@ export default function GalleryPage() {
             </em>
           </h1>
           <p className="text-sm sm:text-base font-light max-w-xl mb-8" style={{ color: '#30201B' }}>
-            Explore curated wedding photography, candid emotions, cinematic stills, and timeless portraits.
+            Explore photos from baby showers, brand shoots, bridal portraits, candid moments, celebrations, Haldi, pre-wedding sessions, and weddings.
           </p>
 
           <div className="filter-scroll" role="tablist" aria-label="Gallery categories">

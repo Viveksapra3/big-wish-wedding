@@ -1,7 +1,34 @@
 // ─── Central Media & Brand Configuration ────────────────────────────────────
 // All imagery, video carousel clips, and contact details live here.
-// Replace temporary Unsplash photography and empty videoSrc strings with
-// THE BIG WISH WEDDING COMPANY's original portfolio assets when ready.
+// Gallery photos are local WebP assets grouped by the attached source folders.
+
+interface GalleryFolder {
+  folderName: string;
+  category: string;
+  count: number;
+}
+
+const galleryFolders: GalleryFolder[] = [
+  { folderName: 'baby shower', category: 'Baby Shower', count: 6 },
+  { folderName: 'brand shoot', category: 'Brand Shoot', count: 12 },
+  { folderName: 'bride', category: 'Bride', count: 6 },
+  { folderName: 'candid', category: 'Candid', count: 46 },
+  { folderName: 'celebrations', category: 'Celebrations', count: 40 },
+  { folderName: 'haldi', category: 'Haldi', count: 17 },
+  { folderName: 'pre-wedding', category: 'Pre-Wedding', count: 1 },
+  { folderName: 'wedding', category: 'Wedding', count: 17 },
+];
+
+const galleryPhotos = galleryFolders.flatMap(({ folderName, category, count }) =>
+  Array.from({ length: count }, (_, index) => ({
+    src: `/images/gallery/${folderName}/${String(index + 1).padStart(3, '0')}.webp`,
+    alt: `${category} gallery photo ${index + 1}`,
+    category,
+  }))
+);
+
+export const getGalleryPhotos = (categories: string[]) =>
+  galleryPhotos.filter(({ category }) => categories.includes(category));
 
 export const images = {
   gate: {
@@ -17,52 +44,29 @@ export const images = {
     alt: 'Royal Indian wedding celebration with floral mandap and warm golden light',
   },
   chapters: {
-    invitation: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=1200&q=85&fm=webp',
-    anticipation: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1200&q=85&fm=webp',
-    celebration: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=85&fm=webp',
-    emotions: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1200&q=85&fm=webp',
-    forever: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1200&q=85&fm=webp',
+    invitation: '/images/wedding/story-mandap.webp',
+    anticipation: '/images/wedding/story-mehendi.webp',
+    celebration: '/images/wedding/story-haldi.webp',
+    emotions: '/images/wedding/story-couple-portrait.webp',
+    forever: '/images/wedding/story-ritual.webp',
   },
-  transition: 'https://images.unsplash.com/photo-1505932794465-147d1f1b2c97?w=1920&q=85&fm=webp',
-  gallery: [
-    // Weddings
-    { src: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=900&q=80&fm=webp', alt: 'Royal palace wedding mandap', category: 'Weddings' },
-    { src: 'https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=900&q=80&fm=webp', alt: 'Traditional wedding ceremony', category: 'Weddings' },
-    { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&q=80&fm=webp', alt: 'Indian bridal portrait', category: 'Weddings' },
-    // Candid
-    { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&q=80&fm=webp', alt: 'Joyful candid couple laughter', category: 'Candid' },
-    { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=900&q=80&fm=webp', alt: 'Spontaneous celebration embrace', category: 'Candid' },
-    { src: 'https://images.unsplash.com/photo-1546032996-6dfacbacbf3f?w=900&q=80&fm=webp', alt: 'Emotional family wedding moment', category: 'Candid' },
-    // Pre-Wedding
-    { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=900&q=80&fm=webp', alt: 'Romantic pre-wedding details', category: 'Pre-Wedding' },
-    { src: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=900&q=80&fm=webp', alt: 'Couple portrait at golden hour', category: 'Pre-Wedding' },
-    // Wedding Films
-    { src: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=900&q=80&fm=webp', alt: 'Cinematic wedding film still', category: 'Wedding Films' },
-    { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80&fm=webp', alt: 'Evening reception film frame', category: 'Wedding Films' },
-    // Celebrations
-    { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900&q=80&fm=webp', alt: 'Grand celebration table and chandeliers', category: 'Celebrations' },
-    { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=80&fm=webp', alt: 'Floral celebration decor', category: 'Celebrations' },
-    // Maternity
-    { src: 'https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=900&q=80&fm=webp', alt: 'Intimate maternity warmth', category: 'Maternity' },
-    // Fashion
-    { src: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80&fm=webp', alt: 'Editorial fashion shoot', category: 'Fashion' },
-    // Portraits
-    { src: 'https://images.unsplash.com/photo-1544078751-58fee2d8a03b?w=900&q=80&fm=webp', alt: 'Classic couple portrait', category: 'Portraits' },
-    { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=900&q=80&fm=webp', alt: 'Timeless printed keepsakes', category: 'Portraits' },
-  ],
+  storyPage: {
+    hero: '/images/wedding/story-page-hero.webp',
+    chapters: {
+      invitation: '/images/wedding/story-page-invitation.webp',
+      anticipation: '/images/wedding/story-page-anticipation.webp',
+      celebration: '/images/wedding/story-page-celebration.webp',
+      emotions: '/images/wedding/story-page-emotions.webp',
+      forever: '/images/wedding/story-page-forever.webp',
+    },
+  },
+  transition: '/images/wedding/transition-couple-river.webp',
+  gallery: galleryPhotos,
 };
 
-export const galleryCategories = [
-  'All',
-  'Weddings',
-  'Candid',
-  'Pre-Wedding',
-  'Wedding Films',
-  'Celebrations',
-  'Maternity',
-  'Fashion',
-  'Portraits',
-];
+export const galleryCategories = ['All', ...galleryFolders.map(({ category }) => category)];
+
+export const homeIntroPlayedKey = 'bigWishHomeIntroPlayed';
 
 export interface VideoSlide {
   num: string;
@@ -108,6 +112,20 @@ export const contact = {
   company: 'THE BIG WISH WEDDING COMPANY',
   phone: '6201801514',
   phoneHref: 'tel:+916201801514',
+  address: {
+    streetAddress: 'Ujhandi, near Ishkiya Restaurant',
+    locality: 'Jamui',
+    postalCode: '811307',
+    region: 'Bihar',
+    country: 'India',
+    display: 'Ujhandi, near Ishkiya Restaurant, Jamui 811307, Bihar, India',
+  },
+  serviceAreas: [
+    { city: 'Jamui', region: 'Bihar' },
+    { city: 'Deoghar', region: 'Jharkhand' },
+    { city: 'Gaya', region: 'Bihar' },
+    { city: 'Patna', region: 'Bihar' },
+  ],
   whatsappHref:
     'https://wa.me/916201801514?text=Hello%20The%20Big%20Wish%20Wedding%20Company!%20I%20would%20love%20to%20discuss%20my%20upcoming%20royal%20celebration.%20Please%20share%20more%20details%20about%20your%20services.',
 };

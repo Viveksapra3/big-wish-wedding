@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, CheckCircle2 } from 'lucide-react';
 import { contact } from '../config/assets';
 import { servicesData } from '../config/servicesData';
 
@@ -102,6 +102,19 @@ export default function ContactPage() {
               <p className="text-sm font-light leading-relaxed mb-8" style={{ color: '#E8D5B5' }}>
                 Reach us directly by phone or WhatsApp to discuss your wedding dates, venue ideas, or photography requirements.
               </p>
+
+              <div className="mb-6">
+                <p className="text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: '#C6A15B' }}>
+                  Office Address
+                </p>
+                <address className="not-italic flex items-start gap-2 text-sm font-light leading-relaxed" style={{ color: '#F8F1E5' }}>
+                  <MapPin size={16} className="mt-0.5 shrink-0" style={{ color: '#C6A15B' }} />
+                  <span>{contact.address.display}</span>
+                </address>
+                <p className="mt-3 text-xs font-light leading-relaxed" style={{ color: '#E8D5B5' }}>
+                  Wedding planning, photography and commercial shoots in {contact.serviceAreas.map(({ city }) => city).join(', ')}, serving Bihar and Jharkhand.
+                </p>
+              </div>
 
               <div className="space-y-4 mb-8 pt-6 border-t" style={{ borderColor: 'rgba(198,161,91,0.3)' }}>
                 <a

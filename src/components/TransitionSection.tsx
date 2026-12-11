@@ -49,7 +49,7 @@ export default function TransitionSection() {
       <div ref={imageRef} className="absolute -inset-y-8 inset-x-0" aria-hidden="true">
         <img
           src={images.transition}
-          alt="A joyful wedding celebration moment"
+          alt="Indian couple in traditional wedding attire beside a river"
           className="w-full h-full object-cover object-center"
           loading="lazy"
           decoding="async"
