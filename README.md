@@ -23,6 +23,10 @@ npm run build      # Production build
 npm run preview    # Preview production build
 ```
 
+## Deployment
+
+See [GitHub Pages Deployment Guide](GITHUB_PAGES_DEPLOYMENT.md) for repository-specific Vite configuration, React routing, GitHub Actions setup, verification and troubleshooting steps.
+
 ## Media uploads
 
 Upload original images and videos under `public/`; these folders are tracked and ready for your files:

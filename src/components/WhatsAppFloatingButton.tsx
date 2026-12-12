@@ -8,7 +8,7 @@ export default function WhatsAppFloatingButton() {
       rel="noopener noreferrer"
       aria-label="Message The Big Wish Wedding Company on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full shadow-lg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
+      className="whatsapp-floating-button fixed z-50 grid h-14 w-14 place-items-center rounded-full shadow-lg transition-[box-shadow,filter] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366]"
       style={{ backgroundColor: '#25D366' }}
     >
       <svg
