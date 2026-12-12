@@ -8,27 +8,28 @@ import ServiceShowcase from '../components/ServiceShowcase';
 import TransitionSection from '../components/TransitionSection';
 import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
+import { useHomeIntro } from '../context/HomeIntroContext';
 
 interface HomeProps {
   onReplayGate: () => void;
 }
 
 export default function Home({ onReplayGate }: HomeProps) {
-  const [introComplete, setIntroComplete] = useState(false);
+  const { completed, markCompleted } = useHomeIntro();
 
   useEffect(() => {
-    if (introComplete) {
+    if (completed) {
       ScrollTrigger.refresh();
     }
-  }, [introComplete]);
+  }, [completed]);
 
   return (
     <>
       {/* SECTION 01: Persistent Royal Entrance + Couple Video + Logo Reveal */}
-      <RoyalHero onHeroComplete={() => setIntroComplete(true)} />
+      <RoyalHero onHeroComplete={markCompleted} showFinalFrame={completed} />
 
       {/* Other sections become accessible only after video ends & logo appears */}
-      {introComplete && (
+      {completed && (
         <>
           {/* SECTION 02: Full-Screen Cinematic Wedding Video Carousel (NO navbar) */}
           <VideoCarousel />

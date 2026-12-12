@@ -180,9 +180,9 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
         </button>
       </div>
 
-      {/* Bottom Slide Info + Progress Indicators */}
+      {/* Bottom Slide Info */}
       <div className="absolute inset-x-0 bottom-0 z-10 px-5 sm:px-10 pb-6 sm:pb-10">
-        <div className="max-w-2xl mb-6">
+        <div className="max-w-2xl">
           <span
             className="inline-block text-xs tracking-[0.28em] uppercase mb-1.5"
             style={{ color: '#C6A15B', fontFamily: 'var(--font-body)' }}
@@ -218,41 +218,6 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
           )}
         </div>
 
-        {/* Progress Indicators */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {videoCarouselSlides.map((slide, idx) => (
-            <button
-              key={slide.num}
-              onClick={() => goTo(idx, true)}
-              className="text-left pt-2.5 relative border-t transition-opacity duration-300 cursor-pointer"
-              style={{
-                borderColor: 'rgba(232,213,181,0.28)',
-                opacity: idx === active ? 1 : 0.62,
-              }}
-              aria-label={`Select film ${slide.num}: ${slide.title}`}
-            >
-              {idx === active && (
-                <span
-                  key={`prog-${active}-${isPaused ? 'p' : 'r'}`}
-                  className="absolute top-[-1px] left-0 h-[2px] bg-[#C6A15B]"
-                  style={{
-                    width: '100%',
-                    transformOrigin: 'left',
-                    animation: isPaused
-                      ? 'none'
-                      : `carouselProgress ${autoplayIntervalMs}ms linear forwards`,
-                  }}
-                />
-              )}
-              <span className="block text-[11px] tracking-[0.2em]" style={{ color: '#C6A15B' }}>
-                {slide.num}
-              </span>
-              <span className="block text-xs sm:text-sm font-normal truncate mt-0.5" style={{ color: '#F8F1E5' }}>
-                {slide.title}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
     </section>
   );

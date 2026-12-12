@@ -89,20 +89,23 @@ export default function Navbar({ animateEntrance = false }: NavbarProps) {
           {/* Logo */}
           <Link
             to="/"
-            className="flex flex-col leading-none shrink-0"
+            className="flex items-center gap-2.5 shrink-0"
             aria-label="The Big Wish Wedding Company — Home"
           >
-            <span
-              className="text-[10px] tracking-[0.36em] uppercase font-medium mb-1"
-              style={{ color: '#6B1835', fontFamily: 'var(--font-body)' }}
-            >
-              THE BIG WISH
-            </span>
-            <span
-              className="text-xs sm:text-sm tracking-[0.2em] uppercase font-normal"
-              style={{ color: '#451327', fontFamily: 'var(--font-royal)' }}
-            >
-              WEDDING COMPANY
+            <img src="/favicon.svg" alt="" aria-hidden="true" className="w-9 h-9 object-contain" />
+            <span className="flex flex-col leading-none">
+              <span
+                className="text-[10px] tracking-[0.36em] uppercase font-medium mb-1"
+                style={{ color: '#6B1835', fontFamily: 'var(--font-body)' }}
+              >
+                THE BIG WISH
+              </span>
+              <span
+                className="text-xs sm:text-sm tracking-[0.2em] uppercase font-normal"
+                style={{ color: '#451327', fontFamily: 'var(--font-royal)' }}
+              >
+                WEDDING COMPANY
+              </span>
             </span>
           </Link>
 

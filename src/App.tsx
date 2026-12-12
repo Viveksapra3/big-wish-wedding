@@ -20,16 +20,19 @@ import {
 } from './pages/ServicePages';
 import { useLenis } from './hooks/useLenis';
 import { useCustomCursor } from './hooks/useCustomCursor';
+import { HomeIntroProvider, useHomeIntro } from './context/HomeIntroContext';
 import './styles/globals.css';
 
 function AppShell() {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const { reset: resetHomeIntro } = useHomeIntro();
 
   useLenis();
   useCustomCursor();
 
   const handleReplayGate = () => {
+    resetHomeIntro();
     window.location.href = '/';
   };
 
@@ -69,8 +72,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <HomeIntroProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </HomeIntroProvider>
   );
 }
