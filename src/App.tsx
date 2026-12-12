@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
+import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import Home from './pages/Home';
 import Story from './pages/Story';
 import GalleryPage from './pages/GalleryPage';
@@ -66,6 +67,7 @@ function AppShell() {
         </main>
         {!isHome && <Footer onReplayGate={handleReplayGate} />}
       </div>
+      <WhatsAppFloatingButton />
     </>
   );
 }

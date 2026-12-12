@@ -265,6 +265,37 @@ html.lenis, html.lenis body { height: auto; }
   border-color: #6B1835;
 }
 
+/* ─── WhatsApp Floating Button ────────────────────────────────────────── */
+.whatsapp-floating-button {
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.32);
+  animation: whatsapp-gentle-vibration 7s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes whatsapp-gentle-vibration {
+  0%, 88%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  90% {
+    transform: translate(-1px, 0) rotate(-1deg);
+  }
+  92% {
+    transform: translate(1px, 0) rotate(1deg);
+  }
+  94% {
+    transform: translate(-1px, 0) rotate(-1deg);
+  }
+  96% {
+    transform: translate(1px, 0) rotate(1deg);
+  }
+  98% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
 /* ─── Reduced motion ─────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
