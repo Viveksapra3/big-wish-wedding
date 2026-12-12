@@ -80,31 +80,31 @@ export interface VideoSlide {
 export const videoCarouselSlides: VideoSlide[] = [
   {
     num: '01',
-    title: 'The Royal Wedding',
-    description: 'Grand palace courtyards, floral mandaps, and timeless vows beneath golden chandeliers.',
+    title: 'The Beautiful Rituals',
+    description: 'Haldi hues, intricate mehendi, sacred pheras, and centuries of tradition brought to life.',
     poster: 'https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?w=1400&q=85&fm=webp',
-    videoSrc: '',
+    videoSrc: '/videos/carousel/f1.mp4',
   },
   {
     num: '02',
-    title: 'The Beautiful Rituals',
-    description: 'Haldi hues, intricate mehendi, sacred pheras, and centuries of tradition brought to life.',
+    title: 'The Candid Emotions',
+    description: 'Unscripted laughter, quiet tears of joy, and the spontaneous warmth of family.',
     poster: 'https://images.unsplash.com/photo-1595407753234-0882f1e77954?w=1400&q=85&fm=webp',
-    videoSrc: '',
+    videoSrc: '/videos/carousel/f2.mp4',
   },
   {
     num: '03',
-    title: 'The Candid Emotions',
-    description: 'Unscripted laughter, quiet tears of joy, and the spontaneous warmth of family.',
+    title: 'The Royal Wedding',
+    description: 'Grand palace courtyards, floral mandaps, and timeless vows beneath golden chandeliers.',
     poster: 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=1400&q=85&fm=webp',
-    videoSrc: '',
+    videoSrc: '/videos/carousel/f3.mp4',
   },
   {
     num: '04',
     title: 'The Grand Celebrations',
     description: 'Sangeet nights, music, dancing, and receptions that light up the entire palace.',
     poster: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1400&q=85&fm=webp',
-    videoSrc: '',
+    videoSrc: '/videos/carousel/f4.mp4',
   },
 ];
 
