@@ -44,9 +44,9 @@ public/
 
 For example, place a file at `public/images/carousel/royal-wedding.webp` and use `/images/carousel/royal-wedding.webp` in the site configuration. Files inside `public/` are served from the URL root; do not include `public` in the URL.
 
-Update `src/config/assets.ts` to add or replace carousel slides (`videoCarouselSlides`), carousel posters and Royal Gallery photos (`images.gallery`). For service/experience pages, update the matching `heroImage` and `gallery` entries in `src/config/servicesData.ts`. Use descriptive alt text, web-ready `.webp`/`.jpg` images, and compressed `.mp4`/`.webm` video; set each video slide's `poster` as well as `videoSrc`.
+The Royal Gallery uses the locally optimized WebP images under `public/images/gallery/`, grouped by category. Keep new images in the matching category folder and update the counts in `gallerySections` in `src/config/assets.ts`. For service/experience pages, update the matching `heroImage` and `gallery` entries in `src/config/servicesData.ts`. Use descriptive alt text, web-ready `.webp`/`.jpg` images, and compressed `.webm` video; set each video slide's `poster` as well as `videoSrc`. Keep original MP4 masters under `video-sources/`; only optimized WebM files belong in `public/videos/` so source files aren't copied into the published site.
 
-Keep the existing data shape when adding entries, and use root-relative paths such as `/videos/carousel/sangeet-film.mp4`. The home carousel automatically advances every 5.5 seconds; change its `autoplayIntervalMs` prop in `src/pages/Home.tsx` to adjust the timing.
+Keep the existing data shape when adding entries, and use root-relative paths such as `/videos/carousel/sangeet-film.webm`. The home carousel automatically advances every 5.5 seconds; change its `autoplayIntervalMs` prop in `src/pages/Home.tsx` to adjust the timing.
 
 ### Update contact info
 ```ts

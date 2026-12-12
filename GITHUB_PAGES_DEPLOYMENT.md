@@ -14,6 +14,13 @@ artifact. Once the workflow is deployed from `main`, GitHub Pages must use
 **GitHub Actions** as its build and deployment source, with
 `thebigwishwedding.com` configured as the custom domain.
 
+GitHub Pages controls the HTTP cache headers for this site; it does not support
+repository-defined `Cache-Control` headers such as a `_headers` file. This
+repository has no service worker or application-level hard cache. Vite emits
+content-hashed names for bundled JavaScript and CSS, and video assets use WebM
+URLs. For explicit `no-store` headers, host the site behind a service that
+supports configuring response headers.
+
 Configure the DNS records at the domain's DNS provider as required by GitHub
 Pages. This repository does not change DNS records. Enable **Enforce HTTPS**
 once GitHub Pages confirms the domain is verified and the certificate is ready.
