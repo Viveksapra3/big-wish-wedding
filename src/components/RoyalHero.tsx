@@ -11,20 +11,25 @@ type HeroState =
 
 interface RoyalHeroProps {
   onHeroComplete?: () => void;
+  showFinalFrame?: boolean;
 }
 
-export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
-  const [heroState, setHeroState] = useState<HeroState>('gate-closed');
+export default function RoyalHero({ onHeroComplete, showFinalFrame = false }: RoyalHeroProps) {
+  const [heroState, setHeroState] = useState<HeroState>(
+    showFinalFrame ? 'hero-complete' : 'gate-closed'
+  );
+  const [finalFrameReady, setFinalFrameReady] = useState(!showFinalFrame);
   const rootRef = useRef<HTMLElement>(null);
   const inviteRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const finalFrameSeekRequestedRef = useRef(false);
   const finalScrimRef = useRef<HTMLDivElement>(null);
   const logoRevealRef = useRef<HTMLDivElement>(null);
   const logoLineRef = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (showFinalFrame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -44,6 +49,28 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
       tlRef.current?.kill();
     };
   }, []);
+
+  const seekToFinalFrame = () => {
+    const video = videoRef.current;
+    if (!showFinalFrame || !video || !Number.isFinite(video.duration) || video.duration <= 0) return;
+
+    const finalTime = Math.max(video.duration - 0.08, 0);
+    if (video.ended || Math.abs(video.currentTime - finalTime) < 0.02) {
+      setFinalFrameReady(true);
+      return;
+    }
+    if (finalFrameSeekRequestedRef.current) return;
+
+    finalFrameSeekRequestedRef.current = true;
+    video.pause();
+    video.currentTime = finalTime;
+  };
+
+  useEffect(() => {
+    if (showFinalFrame && videoRef.current && videoRef.current.readyState >= 1) {
+      seekToFinalFrame();
+    }
+  }, [showFinalFrame]);
 
   const revealLogoOnFinalFrame = () => {
     setHeroState('couple-finished');
@@ -92,6 +119,10 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
     const vid = videoRef.current;
     if (vid) {
       vid.pause();
+    }
+    if (showFinalFrame) {
+      setFinalFrameReady(true);
+      return;
     }
     revealLogoOnFinalFrame();
   };
@@ -146,6 +177,11 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
           preload="auto"
           onEnded={handleVideoEnded}
           className="w-full h-full object-cover object-center"
+          style={{ opacity: finalFrameReady ? 1 : 0 }}
+          onLoadedMetadata={seekToFinalFrame}
+          onSeeked={() => {
+            if (showFinalFrame) setFinalFrameReady(true);
+          }}
         />
         {/* Base subtle vignette */}
         <div
@@ -160,7 +196,7 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
           ref={finalScrimRef}
           className="absolute inset-0 pointer-events-none"
           style={{
-            opacity: 0,
+            opacity: showFinalFrame ? 1 : 0,
             background:
               'linear-gradient(to top, rgba(36,20,18,0.88) 0%, rgba(69,19,39,0.34) 36%, transparent 70%)',
           }}
@@ -168,43 +204,37 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
       </div>
 
       {/* Stage 1: Refined Royal Invitation Overlay over Video Frame 0 */}
-      <div
-        ref={inviteRef}
-        className="absolute inset-x-0 bottom-9 sm:bottom-14 z-30 flex flex-col items-center text-center px-5"
-      >
-        <img
-          src="/favicon.svg"
-          alt=""
-          aria-hidden="true"
-          className="gate-invite-item w-8 h-8 mb-2 object-contain"
-        />
+      {!showFinalFrame && (
+        <div
+          ref={inviteRef}
+          className="absolute inset-x-0 bottom-9 sm:bottom-14 z-30 flex flex-col items-center text-center px-5"
+        >
+          <img src="/favicon.svg" alt="" aria-hidden="true" className="gate-invite-item w-8 h-8 mb-2 object-contain" />
+          {/* Royal crest hairline */}
+          <div className="gate-invite-item flex items-center justify-center gap-3 mb-3">
+            <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to right, transparent, #C6A15B)' }} />
+            <span className="w-1.5 h-1.5 rotate-45" style={{ background: '#C6A15B' }} />
+            <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to left, transparent, #C6A15B)' }} />
+          </div>
 
-        {/* Royal crest hairline */}
-        <div className="gate-invite-item flex items-center justify-center gap-3 mb-3">
-          <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to right, transparent, #C6A15B)' }} />
-          <span className="w-1.5 h-1.5 rotate-45" style={{ background: '#C6A15B' }} />
-          <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to left, transparent, #C6A15B)' }} />
-        </div>
+        <p
+          className="gate-invite-item text-[12.1px] sm:text-[13.2px] tracking-[0.44em] uppercase mb-1"
+          style={{ color: '#C6A15B', fontFamily: 'var(--font-body)' }}
+        >
+          THE BIG WISH
+        </p>
 
-        <h1 className="gate-invite-item flex flex-col items-center mb-2.5">
-          <span
-            className="text-[12.1px] sm:text-[13.2px] tracking-[0.44em] uppercase mb-1"
-            style={{ color: '#C6A15B', fontFamily: 'var(--font-body)' }}
-          >
-            THE BIG WISH
-          </span>
-          <span
-            className="font-royal font-normal tracking-[0.18em] uppercase leading-tight"
-            style={{
-              color: '#F8F1E5',
-              fontFamily: 'var(--font-royal)',
-              fontSize: 'clamp(1.6rem, 3.6vw, 2.85rem)',
-              textShadow: '0 4px 24px rgba(0,0,0,0.65)',
-            }}
-          >
-            WEDDING COMPANY
-          </span>
-        </h1>
+        <p
+          className="gate-invite-item font-royal font-normal tracking-[0.18em] uppercase leading-tight mb-2.5"
+          style={{
+            color: '#F8F1E5',
+            fontFamily: 'var(--font-royal)',
+            fontSize: 'clamp(1.6rem, 3.6vw, 2.85rem)',
+            textShadow: '0 4px 24px rgba(0,0,0,0.65)',
+          }}
+        >
+          WEDDING COMPANY
+        </p>
 
         <p
           className="gate-invite-item font-accent italic text-base sm:text-xl mb-6 max-w-md"
@@ -239,54 +269,60 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
         >
           ENTER THE CELEBRATION
         </button>
-      </div>
+        </div>
+      )}
 
       {/* Persistent Smooth Film-Credit Logo Reveal — appears strictly AFTER video ends */}
       <div
         ref={logoRevealRef}
         className="absolute inset-x-0 bottom-8 sm:bottom-12 z-20 flex flex-col items-center text-center px-5 pointer-events-none"
-        style={{ opacity: 0 }}
+        style={{ opacity: showFinalFrame ? 1 : 0 }}
       >
         <img
           src="/favicon.svg"
           alt=""
           aria-hidden="true"
-          className="logo-stagger w-9 h-9 mb-2 object-contain opacity-0"
+          className={`logo-stagger w-9 h-9 mb-2 object-contain${showFinalFrame ? '' : ' opacity-0'}`}
+          style={showFinalFrame ? { opacity: 1 } : undefined}
         />
         <div
           ref={logoLineRef}
           className="h-px w-28 sm:w-36 mb-4 origin-center"
           style={{
             background: 'linear-gradient(to right, transparent, #C6A15B, transparent)',
-            opacity: 0,
+            opacity: showFinalFrame ? 1 : 0,
           }}
         />
         <p
           className="logo-stagger text-[13.2px] sm:text-[15.4px] tracking-[0.44em] uppercase mb-1"
-          style={{ color: '#C6A15B', fontFamily: 'var(--font-body)', opacity: 0 }}
+          style={{ color: '#C6A15B', fontFamily: 'var(--font-body)', opacity: showFinalFrame ? 1 : 0 }}
         >
           THE BIG WISH
         </p>
-        <p
+        <h1
           className="logo-stagger font-royal font-normal tracking-[0.16em] uppercase leading-tight mb-2.5"
           style={{
             color: '#F8F1E5',
             fontFamily: 'var(--font-royal)',
             fontSize: 'clamp(1.85rem, 4.4vw, 3.4rem)',
             textShadow: '0 6px 28px rgba(0,0,0,0.65)',
-            opacity: 0,
+            opacity: showFinalFrame ? 1 : 0,
           }}
         >
           WEDDING COMPANY
-        </p>
+        </h1>
         <p
           className="logo-stagger font-accent italic text-base sm:text-xl mb-5"
-          style={{ color: '#E8D5B5', fontFamily: 'var(--font-accent)', opacity: 0 }}
+          style={{ color: '#E8D5B5', fontFamily: 'var(--font-accent)', opacity: showFinalFrame ? 1 : 0 }}
         >
           &ldquo;An Invitation to Celebrate. A Journey to Remember.&rdquo;
         </p>
 
-        <div className="logo-stagger flex flex-col items-center gap-2 opacity-0" aria-hidden="true">
+        <div
+          className={`logo-stagger flex flex-col items-center gap-2${showFinalFrame ? '' : ' opacity-0'}`}
+          aria-hidden="true"
+          style={showFinalFrame ? { opacity: 1 } : undefined}
+        >
           <span className="text-[10px] tracking-[0.3em] uppercase" style={{ color: '#E8D5B5' }}>
             Scroll to Explore
           </span>

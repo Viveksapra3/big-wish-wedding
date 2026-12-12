@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX, Play } from 'lucide-react';
 import { videoCarouselSlides } from '../config/assets';
 
 interface VideoCarouselProps {
@@ -205,6 +205,17 @@ export default function VideoCarousel({ autoplayIntervalMs = 5500 }: VideoCarous
           >
             {currentSlide.description}
           </p>
+          {!currentSlide.videoSrc && (
+            <div
+              className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 border"
+              style={{ borderColor: 'rgba(198,161,91,0.45)', background: 'rgba(48,32,27,0.5)' }}
+            >
+              <Play size={12} style={{ color: '#C6A15B' }} />
+              <span className="text-[11px] tracking-[0.18em] uppercase" style={{ color: '#E8D5B5' }}>
+                Film Reel Ready
+              </span>
+            </div>
+          )}
         </div>
 
       </div>
