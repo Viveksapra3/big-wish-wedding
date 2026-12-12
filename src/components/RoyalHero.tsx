@@ -172,6 +172,13 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
         ref={inviteRef}
         className="absolute inset-x-0 bottom-9 sm:bottom-14 z-30 flex flex-col items-center text-center px-5"
       >
+        <img
+          src="/favicon.svg"
+          alt=""
+          aria-hidden="true"
+          className="gate-invite-item w-8 h-8 mb-2 object-contain"
+        />
+
         {/* Royal crest hairline */}
         <div className="gate-invite-item flex items-center justify-center gap-3 mb-3">
           <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to right, transparent, #C6A15B)' }} />
@@ -179,24 +186,25 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
           <span className="h-px w-10 sm:w-14" style={{ background: 'linear-gradient(to left, transparent, #C6A15B)' }} />
         </div>
 
-        <p
-          className="gate-invite-item text-[11px] sm:text-xs tracking-[0.44em] uppercase mb-1"
-          style={{ color: '#C6A15B', fontFamily: 'var(--font-body)' }}
-        >
-          THE BIG WISH
-        </p>
-
-        <p
-          className="gate-invite-item font-royal font-normal tracking-[0.18em] uppercase leading-tight mb-2.5"
-          style={{
-            color: '#F8F1E5',
-            fontFamily: 'var(--font-royal)',
-            fontSize: 'clamp(1.6rem, 3.6vw, 2.85rem)',
-            textShadow: '0 4px 24px rgba(0,0,0,0.65)',
-          }}
-        >
-          WEDDING COMPANY
-        </p>
+        <h1 className="gate-invite-item flex flex-col items-center mb-2.5">
+          <span
+            className="text-[12.1px] sm:text-[13.2px] tracking-[0.44em] uppercase mb-1"
+            style={{ color: '#C6A15B', fontFamily: 'var(--font-body)' }}
+          >
+            THE BIG WISH
+          </span>
+          <span
+            className="font-royal font-normal tracking-[0.18em] uppercase leading-tight"
+            style={{
+              color: '#F8F1E5',
+              fontFamily: 'var(--font-royal)',
+              fontSize: 'clamp(1.6rem, 3.6vw, 2.85rem)',
+              textShadow: '0 4px 24px rgba(0,0,0,0.65)',
+            }}
+          >
+            WEDDING COMPANY
+          </span>
+        </h1>
 
         <p
           className="gate-invite-item font-accent italic text-base sm:text-xl mb-6 max-w-md"
@@ -239,6 +247,12 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
         className="absolute inset-x-0 bottom-8 sm:bottom-12 z-20 flex flex-col items-center text-center px-5 pointer-events-none"
         style={{ opacity: 0 }}
       >
+        <img
+          src="/favicon.svg"
+          alt=""
+          aria-hidden="true"
+          className="logo-stagger w-9 h-9 mb-2 object-contain opacity-0"
+        />
         <div
           ref={logoLineRef}
           className="h-px w-28 sm:w-36 mb-4 origin-center"
@@ -248,12 +262,12 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
           }}
         />
         <p
-          className="logo-stagger text-xs sm:text-sm tracking-[0.44em] uppercase mb-1"
+          className="logo-stagger text-[13.2px] sm:text-[15.4px] tracking-[0.44em] uppercase mb-1"
           style={{ color: '#C6A15B', fontFamily: 'var(--font-body)', opacity: 0 }}
         >
           THE BIG WISH
         </p>
-        <h1
+        <p
           className="logo-stagger font-royal font-normal tracking-[0.16em] uppercase leading-tight mb-2.5"
           style={{
             color: '#F8F1E5',
@@ -264,7 +278,7 @@ export default function RoyalHero({ onHeroComplete }: RoyalHeroProps) {
           }}
         >
           WEDDING COMPANY
-        </h1>
+        </p>
         <p
           className="logo-stagger font-accent italic text-base sm:text-xl mb-5"
           style={{ color: '#E8D5B5', fontFamily: 'var(--font-accent)', opacity: 0 }}

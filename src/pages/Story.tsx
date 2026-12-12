@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import StoryChapters from '../components/StoryChapters';
 import FinalCTA from '../components/FinalCTA';
-import { images } from '../config/assets';
 import { ArrowRight } from 'lucide-react';
+import { images } from '../config/assets';
 
 export default function Story() {
   return (
@@ -13,17 +13,17 @@ export default function Story() {
         style={{ background: '#451327' }}
       >
         <img
-          src={images.chapters.invitation}
-          alt="Royal palace wedding courtyard"
-          className="absolute inset-0 w-full h-full object-cover"
+          src={images.storyPage.hero}
+          alt="Indian bride and groom sharing a moment in traditional wedding attire"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ objectPosition: 'center 30%' }}
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
         <div
           className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(48,32,27,0.9) 0%, rgba(107,24,53,0.48) 55%, rgba(48,32,27,0.35) 100%)',
-          }}
+          style={{ background: 'linear-gradient(to top, rgba(48,32,27,0.9) 0%, rgba(69,19,39,0.48) 56%, rgba(48,32,27,0.2) 100%)' }}
         />
         <div className="relative z-10 container-site">
           <div className="max-w-2xl">
@@ -52,7 +52,30 @@ export default function Story() {
         </div>
       </section>
 
-      <StoryChapters />
+      <StoryChapters
+        imageOverrides={{
+          'Chapter 01': {
+            src: images.storyPage.chapters.invitation,
+            alt: 'Indian bride and groom taking part in a traditional wedding ritual',
+          },
+          'Chapter 02': {
+            src: images.storyPage.chapters.anticipation,
+            alt: 'Intricate mehendi and wedding bangles during a bridal ritual',
+          },
+          'Chapter 03': {
+            src: images.storyPage.chapters.celebration,
+            alt: 'Family applying Haldi to an Indian bride during a wedding celebration',
+          },
+          'Chapter 04': {
+            src: images.storyPage.chapters.emotions,
+            alt: 'Indian wedding couple sharing a joyful moment during Haldi',
+          },
+          'Chapter 05': {
+            src: images.storyPage.chapters.forever,
+            alt: 'Indian groom dressed for a traditional wedding ceremony',
+          },
+        }}
+      />
       <FinalCTA />
     </div>
   );

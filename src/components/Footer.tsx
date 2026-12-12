@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, Sparkles } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Sparkles } from 'lucide-react';
 import { contact } from '../config/assets';
 import { servicesData } from '../config/servicesData';
 
@@ -147,6 +147,16 @@ export default function Footer({ onReplayGate }: FooterProps) {
                 <MessageCircle size={14} />
                 WhatsApp Us
               </a>
+              <address
+                className="not-italic inline-flex items-start gap-2 text-xs font-light leading-relaxed"
+                style={{ color: '#E8D5B5', fontFamily: 'var(--font-body)' }}
+              >
+                <MapPin size={14} className="mt-0.5 shrink-0" style={{ color: '#C6A15B' }} />
+                <span>{contact.address.display}</span>
+              </address>
+              <p className="text-xs font-light leading-relaxed" style={{ color: 'rgba(232,213,181,0.72)' }}>
+                Serving {contact.serviceAreas.map(({ city }) => city).join(', ')} across Bihar and Jharkhand
+              </p>
             </div>
           </div>
         </div>
