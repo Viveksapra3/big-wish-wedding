@@ -8,34 +8,28 @@ import ServiceShowcase from '../components/ServiceShowcase';
 import TransitionSection from '../components/TransitionSection';
 import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
-import { homeIntroPlayedKey } from '../config/assets';
+import { useHomeIntro } from '../context/HomeIntroContext';
 
 interface HomeProps {
   onReplayGate: () => void;
 }
 
 export default function Home({ onReplayGate }: HomeProps) {
-  const [shouldPlayIntro] = useState(() => sessionStorage.getItem(homeIntroPlayedKey) !== 'true');
-  const [introComplete, setIntroComplete] = useState(!shouldPlayIntro);
+  const { completed, markCompleted } = useHomeIntro();
 
   useEffect(() => {
-    if (introComplete) {
+    if (completed) {
       ScrollTrigger.refresh();
     }
-  }, [introComplete]);
-
-  const handleHeroComplete = () => {
-    sessionStorage.setItem(homeIntroPlayedKey, 'true');
-    setIntroComplete(true);
-  };
+  }, [completed]);
 
   return (
     <>
       {/* SECTION 01: Persistent Royal Entrance + Couple Video + Logo Reveal */}
-      {shouldPlayIntro && <RoyalHero onHeroComplete={handleHeroComplete} />}
+      <RoyalHero onHeroComplete={markCompleted} showFinalFrame={completed} />
 
       {/* Other sections become accessible only after video ends & logo appears */}
-      {introComplete && (
+      {completed && (
         <>
           {/* SECTION 02: Full-Screen Cinematic Wedding Video Carousel (NO navbar) */}
           <VideoCarousel />

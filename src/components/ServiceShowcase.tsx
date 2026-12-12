@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { servicesData } from '../config/servicesData';
-import WeddingImagePlaceholder from './WeddingImagePlaceholder';
 
 export default function ServiceShowcase() {
   return (
@@ -42,32 +41,20 @@ export default function ServiceShowcase() {
               }`}
               style={{ borderColor: 'rgba(198,161,91,0.45)', background: '#451327' }}
             >
-              {service.showcaseImage ? (
-                <>
-                  <img
-                    src={service.showcaseImage}
-                    alt={service.showcaseAlt}
-                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ objectPosition: 'center 18%' }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        'linear-gradient(to top, rgba(48,32,27,0.94) 0%, rgba(107,24,53,0.48) 48%, rgba(48,32,27,0.12) 100%)',
-                    }}
-                  />
-                </>
-              ) : (
-                <WeddingImagePlaceholder
-                  label={`${service.shortTitle} experience image`}
-                  className="absolute inset-0"
-                  placement="top-center"
-                  compact
-                />
-              )}
+              <img
+                src={service.heroImage}
+                alt={service.heroAlt}
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(48,32,27,0.94) 0%, rgba(107,24,53,0.48) 48%, rgba(48,32,27,0.12) 100%)',
+                }}
+              />
 
               <div className="relative z-10 p-6 sm:p-7">
                 <span
