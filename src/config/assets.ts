@@ -95,6 +95,40 @@ export const contact = {
   company: 'THE BIG WISH WEDDING COMPANY',
   phone: '6201801514',
   phoneHref: 'tel:+916201801514',
+  address: 'Ujhandi, near Ishkiya Restaurant, Jamui, Bihar 811307, India',
   whatsappHref:
     'https://wa.me/916201801514?text=Hello%20The%20Big%20Wish%20Wedding%20Company!%20I%20would%20love%20to%20discuss%20my%20upcoming%20royal%20celebration.%20Please%20share%20more%20details%20about%20your%20services.',
 };
+
+export const serviceAreas = [
+  'Jamui, Bihar',
+  'Patna, Bihar',
+  'Gaya, Bihar',
+  'Bhagalpur, Bihar',
+  'Munger, Bihar',
+  'Muzaffarpur, Bihar',
+  'Darbhanga, Bihar',
+  'Purnia, Bihar',
+  'Begusarai, Bihar',
+  'Nalanda, Bihar',
+  'Deoghar, Jharkhand',
+  'Ranchi, Jharkhand',
+  'Dhanbad, Jharkhand',
+  'Bokaro, Jharkhand',
+  'Jamshedpur, Jharkhand',
+  'Hazaribagh, Jharkhand',
+];
+
+export const shootServices = [
+  'Wedding and pre-wedding photography',
+  'Candid and documentary photography',
+  'Bridal, groom and couple portraits',
+  'Haldi, Mehendi, Sangeet and reception coverage',
+  'Cinematic wedding films and highlights',
+  'Engagement and anniversary shoots',
+  'Maternity, baby shower and family portraits',
+  'Fashion, model portfolio and editorial shoots',
+  'Commercial, brand and product photography',
+  'Corporate portraits and event photography',
+  'Wedding planning, styling and coordination',
+];

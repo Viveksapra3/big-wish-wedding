@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Phone, MessageCircle, Sparkles } from 'lucide-react';
-import { contact } from '../config/assets';
+import { Phone, MessageCircle, MapPin, Sparkles } from 'lucide-react';
+import { contact, serviceAreas } from '../config/assets';
 import { servicesData } from '../config/servicesData';
 
 interface FooterProps {
@@ -147,9 +147,25 @@ export default function Footer({ onReplayGate }: FooterProps) {
                 <MessageCircle size={14} />
                 WhatsApp Us
               </a>
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(contact.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-start gap-2 text-sm font-light leading-relaxed hover:opacity-80 transition-opacity"
+                style={{ color: '#E8D5B5' }}
+                aria-label={`Office address: ${contact.address}`}
+              >
+                <MapPin size={15} className="mt-0.5 shrink-0" style={{ color: '#C6A15B' }} />
+                <span>{contact.address}</span>
+              </a>
             </div>
           </div>
         </div>
+
+        <p className="mb-6 text-xs font-light leading-relaxed" style={{ color: 'rgba(232,213,181,0.68)' }}>
+          Wedding planning, wedding photography, cinematic films and commercial shoots in Bihar and Jharkhand, including{' '}
+          {serviceAreas.join('; ')}.
+        </p>
 
         <div
           className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
