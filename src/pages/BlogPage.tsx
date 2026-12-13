@@ -19,7 +19,7 @@ const stories = [
     category: 'Wedding Planning',
     label: 'Budget Guide',
     title: 'How to plan a thoughtful wedding budget in Bihar and Jharkhand',
-    image: '/images/gallery/celebrations/image-001.webp',
+    image: '/images/gallery/wedding/image-006.webp',
     alt: 'Wedding celebration details from the company gallery',
     paragraphs: [
       'Separate must-haves from nice-to-haves before requesting quotes. Prioritize the venue, guest experience, food, photography and the rituals that matter to your families. Ask vendors for itemized proposals so you can compare what is included rather than choosing by headline price alone.',
