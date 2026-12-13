@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Phone, MessageCircle, CheckCircle2 } from 'lucide-react';
-import { contact } from '../config/assets';
+import { Phone, MessageCircle, MapPin, CheckCircle2 } from 'lucide-react';
+import { contact, serviceAreas, shootServices } from '../config/assets';
 import { servicesData } from '../config/servicesData';
 
 interface FormState {
@@ -86,6 +86,32 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section className="pb-14 sm:pb-20" aria-labelledby="service-area-heading">
+        <div className="container-site">
+          <div className="border p-6 sm:p-8" style={{ background: '#F0E5D5', borderColor: '#DCC8AC' }}>
+            <h2 id="service-area-heading" className="font-royal text-2xl mb-3" style={{ color: '#451327' }}>
+              Wedding & Photography Services Across Bihar and Jharkhand
+            </h2>
+            <p className="text-sm font-light leading-relaxed mb-5" style={{ color: '#30201B' }}>
+              From our Jamui, Bihar office, we welcome enquiries for weddings, wedding photography, candid photography,
+              cinematic films, pre-wedding and engagement sessions, bridal portraits, Haldi, Mehendi, Sangeet,
+              receptions, maternity and baby-shower photography, fashion and model portfolios, commercial and product
+              shoots, corporate portraits, event coverage, wedding planning and celebration styling.
+            </p>
+            <p className="text-sm font-light leading-relaxed" style={{ color: '#30201B' }}>
+              Our service areas include {serviceAreas.join('; ')}. Share your event location and requirements so we can
+              discuss availability and travel arrangements.
+            </p>
+            <h3 className="font-medium text-sm mt-5 mb-2" style={{ color: '#451327' }}>
+              Photography and production services
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-light" style={{ color: '#30201B' }}>
+              {shootServices.map((service) => <li key={service}>{service}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Main Content */}
       <section className="py-14 sm:py-20">
         <div className="container-site">
@@ -102,6 +128,20 @@ export default function ContactPage() {
               <p className="text-sm font-light leading-relaxed mb-8" style={{ color: '#E8D5B5' }}>
                 Reach us directly by phone or WhatsApp to discuss your wedding dates, venue ideas, or photography requirements.
               </p>
+
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(contact.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-sm font-light leading-relaxed hover:opacity-80 transition-opacity"
+                style={{ color: '#F8F1E5' }}
+              >
+                <MapPin size={18} className="mt-0.5 shrink-0" style={{ color: '#C6A15B' }} />
+                <span>
+                  <strong className="block font-medium">Office Address</strong>
+                  {contact.address}
+                </span>
+              </a>
 
               <div className="space-y-4 mb-8 pt-6 border-t" style={{ borderColor: 'rgba(198,161,91,0.3)' }}>
                 <a

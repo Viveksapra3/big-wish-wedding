@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
+import SeoHead from './components/SeoHead';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import Home from './pages/Home';
 import Story from './pages/Story';
@@ -39,6 +40,7 @@ function AppShell() {
 
   return (
     <>
+      <SeoHead />
       <div className="grain-overlay" aria-hidden="true" />
 
       <div className="min-h-screen flex flex-col">
